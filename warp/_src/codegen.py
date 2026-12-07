@@ -6926,3 +6926,7 @@ def codegen_module(kernel, device, options):
 
     s = template.format(**template_fmt_args)
     return s
+
+
+# Compat shim for MJX 3.13 (built against Warp 1.17): scalar-tid launch limit.
+_SCALAR_TID_MAX_EXTENT = 2**31

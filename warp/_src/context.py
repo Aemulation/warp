@@ -14432,3 +14432,9 @@ def print_diagnostics() -> dict:
     print("\n".join(lines))
 
     return info
+
+
+# Compat shim for MJX 3.13 (built against Warp 1.17). Warp 1.15 has no
+# scalar-tid extent metadata, so this is plain launch-bounds construction.
+def _build_kernel_launch_bounds(dim, kernel, block_dim=None):
+    return _build_launch_bounds(dim, kernel.adj.kernel_dim)
